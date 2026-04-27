@@ -1,16 +1,15 @@
 {
   "expo": {
-    "name": "uniwind-pro-demo",
-    "slug": "uniwind-pro-demo",
+    "name": "uniwind-theme-flip-repro",
+    "slug": "uniwind-theme-flip-repro",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "uniwindprodemo",
+    "scheme": "uniwindthemefliprepro",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.codemask.uniwind-pro-demo"
+      "bundleIdentifier": "dev.uniwind.themefliprepro"
     },
     "web": {
       "output": "static",
@@ -24,7 +23,7 @@
       "reactCompiler": true
     },
     "android": {
-      "package": "com.codemask.uniwindprodemo"
+      "package": "dev.uniwind.themefliprepro"
     }
   }
 }

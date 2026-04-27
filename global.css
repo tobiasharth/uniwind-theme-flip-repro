@@ -1,38 +1,149 @@
 @import 'tailwindcss';
 @import 'uniwind';
 
+@theme {
+  /*
+   * Theme-independent tokens — same value in light and dark.
+   *
+   * Theme-dependent tokens are declared in the @layer theme block
+   * below, under both `@variant light` and `@variant dark`. Uniwind
+   * requires every theme to declare every variable (otherwise it
+   * errors at build time with "All themes must have the same
+   * variables"), so the two variant blocks must stay in lockstep.
+   *
+   * Source: Figma Make src/styles/theme.css.
+   */
+
+  /* Brand */
+  --color-primary: #258cf4;
+  --color-primary-hover: #1a7cd8;
+  --color-primary-foreground: #ffffff;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #258cf4;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-accent: #22c55e;
+  --color-accent-hover: #16a34a;
+  --color-accent-foreground: #ffffff;
+  --color-accent-50: #f0fdf4;
+  --color-accent-100: #dcfce7;
+  --color-accent-200: #bbf7d0;
+  --color-accent-300: #86efac;
+  --color-accent-400: #4ade80;
+  --color-accent-500: #22c55e;
+  --color-accent-600: #16a34a;
+  --color-accent-700: #15803d;
+  --color-accent-800: #166534;
+  --color-accent-900: #14532d;
+
+  /* Activity types */
+  --color-activity-ski: #258cf4;
+  --color-activity-hike: #22c55e;
+  --color-activity-bike: #f59e0b;
+  --color-activity-run: #ef4444;
+  --color-activity-strength: #8b5cf6;
+
+  /* Status */
+  --color-destructive: #ef4444;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+
+  /*
+   * Radii — strict three-step system from Figma (16 / 24 / 32 px).
+   *
+   * Figma DESIGN_SPECIFICATIONS.md mapping to Tailwind utilities:
+   *   - Small elements (avatars, inner icons):   rounded-xl  -> 16px
+   *   - Buttons & inputs:                        rounded-2xl -> 24px
+   *   - Main containers, modals, hero cards:     rounded-3xl -> 32px
+   *
+   * Lower stops (sm/md) keep small Tailwind-ish values for chips/badges
+   * that aren't part of the strict system. Higher stops cap at 32px.
+   */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 32px;
+}
+
+/*
+ * Theme-dependent tokens. Both @variant blocks must declare the
+ * exact same set of variables, or Uniwind fails the build with
+ * "All themes must have the same variables".
+ */
 @layer theme {
   :root {
-    /* ── Default: light ────────────────────── */
     @variant light {
-      --color-background: #faf6f1;
-      --color-foreground: #1a0e04;
-      --color-foreground-secondary: #5c3d1e;
-      --color-card: #fff5e9;
-      --color-card-foreground: #1a0e04;
-      --color-primary: #d94f09;
-      --color-primary-foreground: #ffffff;
-      --color-primary-subtle: #fcc89e;
-      --color-border: #d4a878;
-      --color-muted: #8a6438;
-      --color-accent: #e5650e;
-      --color-surface: #f5e8d4;
+      --color-background: #f5f7f8;
+      --color-surface: #ffffff;
+      --color-surface-hover: #f3f4f6;
+
+      --color-text-primary: #111827;
+      --color-text-secondary: #4b5563;
+      --color-text-tertiary: #9ca3af;
+
+      /* 8-digit hex (#RRGGBBAA) — rgba() strings collapse to opaque
+         when Tailwind's color-mix runs them through generated utilities. */
+      --color-border: #0000001a;
+      --color-input-bg: #ffffff;
+
+      --color-glass-primary: #ffffffb3;
+      --color-glass-secondary: #ffffff80;
+      --color-glass-floating: #ffffffd9;
+      --color-glass-border: #00000014;
+
+      --color-skeleton: #0000000f;
     }
 
-    /* ── Default: dark ─────────────────────── */
     @variant dark {
-      --color-background: #0d0820;
-      --color-foreground: #f0ecff;
-      --color-foreground-secondary: #c4aaee;
-      --color-card: #1c1438;
-      --color-card-foreground: #e9d5ff;
-      --color-primary: #a78bfa;
-      --color-primary-foreground: #07020f;
-      --color-primary-subtle: #4c1d95;
-      --color-border: #3d2875;
-      --color-muted: #9070cc;
-      --color-accent: #8b5cf6;
-      --color-surface: #251a45;
+      --color-background: #0b1116;
+      --color-surface: #151e28;
+      --color-surface-hover: #1f2937;
+
+      --color-text-primary: #f9fafb;
+      --color-text-secondary: #d1d5db;
+      --color-text-tertiary: #9ca3af;
+
+      --color-border: #ffffff1a;
+      --color-input-bg: #0f172a99;
+
+      --color-glass-primary: #0f172a99;
+      --color-glass-secondary: #0f172a66;
+      --color-glass-floating: #0f172acc;
+      --color-glass-border: #ffffff1a;
+
+      --color-skeleton: #ffffff14;
     }
   }
+}
+
+/*
+ * Custom shadow utilities. Uniwind translates `box-shadow` to React
+ * Native shadow* props at the shadow-tree level, so these flow through
+ * the same C++ update path as bg-* / border-* classNames — unlike
+ * inline shadowColor/shadowOffset/etc props which are React-managed.
+ */
+@utility shadow-card {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10);
+}
+
+@utility shadow-card-floating {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+}
+
+@utility shadow-pill-bg {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+@utility shadow-pill-primary {
+  box-shadow: 0 4px 12px rgba(37, 140, 244, 0.40);
 }
